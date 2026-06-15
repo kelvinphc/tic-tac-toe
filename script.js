@@ -26,7 +26,24 @@ function gameboard() {
         console.log(board);
     }
 
-    return { getBoard, addMarker, getInvalidMove, printBoard };
+    const checkWinCondition = () => {
+        let won = false;
+
+        if ((game.getActivePlayer().marker === board[0][0] && board[0][0] === board[0][1] && board[0][1] === board[0][2]) ||
+            (game.getActivePlayer().marker === board[1][0] && board[1][0] === board[1][1] && board[1][1] === board[1][2]) ||
+            (game.getActivePlayer().marker === board[2][0] && board[2][0] === board[2][1] && board[2][1] === board[2][2]) ||
+            (game.getActivePlayer().marker === board[0][0] && board[0][0] === board[1][0] && board[1][0] === board[2][0]) ||
+            (game.getActivePlayer().marker === board[0][1] && board[0][1] === board[1][1] && board[1][1] === board[2][1]) ||
+            (game.getActivePlayer().marker === board[0][2] && board[0][2] === board[1][2] && board[1][2] === board[2][2]) ||
+            (game.getActivePlayer().marker === board[0][0] && board[0][0] === board[1][1] && board[1][1] === board[2][2]) ||
+            (game.getActivePlayer().marker === board[2][0] && board[2][0] === board[1][1] && board[1][1] === board[0][2])) {
+            won = true;
+        }
+
+        return { won };
+    }
+
+    return { getBoard, addMarker, getInvalidMove, printBoard, checkWinCondition };
 }
 
 function gameController() {
@@ -102,8 +119,13 @@ function gameController() {
         board.addMarker(row, col, getActivePlayer().marker);
 
         if (board.getInvalidMove() === false) {
-            switchPlayerTurn();
-            printNewRound();
+            if (board.checkWinCondition().won === true) {
+                board.printBoard();
+                console.log(`${game.getActivePlayer().name} has won!`);
+            } else {
+                switchPlayerTurn();
+                printNewRound();
+            }
         } else {
             printNewRound();
         }
