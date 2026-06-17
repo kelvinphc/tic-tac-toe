@@ -5,22 +5,22 @@ function gameboard() {
         [0, 0, 0],
     ];
 
-    const getBoard = board;
+    const getBoard = () => board;
 
-    let invalidMove = false;
+    let validMove = true;
 
     function addMarker(row, col, player) {
 
         if (board[row][col] === 0) {
             board[row][col] = player;
-            invalidMove = false;
+            validMove = true;
         } else {
             console.log("That cell is already marked. Please choose another cell.")
-            invalidMove = true;
+            validMove = false;
         }
     }
 
-    const getInvalidMove = () => invalidMove;
+    const getValidMove = () => validMove;
 
     const printBoard = () => {
         console.log(board);
@@ -43,7 +43,7 @@ function gameboard() {
         return { won };
     }
 
-    return { getBoard, addMarker, getInvalidMove, printBoard, checkWinCondition };
+    return { getBoard, addMarker, getValidMove, printBoard, checkWinCondition };
 }
 
 function gameController() {
@@ -118,10 +118,15 @@ function gameController() {
 
         board.addMarker(row, col, getActivePlayer().marker);
 
-        if (board.getInvalidMove() === false) {
-            if (board.checkWinCondition().won === true) {
+        if (board.getValidMove() === true) {
+            const result = board.checkWinCondition();
+
+            if (result.won === true) {
                 board.printBoard();
                 console.log(`${game.getActivePlayer().name} has won!`);
+            } else if ((result.won === false) && (board.getBoard().flat().includes(0) === false)) {
+                board.printBoard();
+                console.log("It's a tie!");
             } else {
                 switchPlayerTurn();
                 printNewRound();
