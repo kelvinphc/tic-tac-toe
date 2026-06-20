@@ -138,7 +138,33 @@ function gameController() {
 
     printNewRound();
 
-    return { playRound, getActivePlayer };
+    return { playRound, getActivePlayer, getBoard: board.getBoard };
 }
 
-const game = gameController();
+function displayController() {
+    const game = gameController();
+    const board = game.getBoard();
+
+    function updateGameboard() {
+        const gameboard = document.getElementById("container");
+
+        while (gameboard.hasChildNodes()) {
+            gameboard.removeChild(gameboard.firstChild);
+        }
+
+        function showOnGameboard(value, index) {
+            const cell = document.createElement("button");
+            cell.classList.add("cell");
+            cell.textContent = value;
+            gameboard.appendChild(cell);
+        } 
+
+        board.flat().forEach(showOnGameboard);
+    }
+
+    function playRound(cell) {
+        game.playRound(cell);
+    }
+
+    return { updateGameboard, playRound };
+}

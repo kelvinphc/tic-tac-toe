@@ -1,0 +1,36 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    gap: 24px;
+}
+
+h1 {
+    font-size: 72px;
+    font-weight: bold;
+    margin: 0;
+}
+
+p {
+    font-size: 36px;
+    margin: 0;
+}
+
+#container {
+    height: 360px;
+    width: 360px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.cell {
+    border: 1px solid black;
+}
+
+button {
+    font-size: 36px;
+}
