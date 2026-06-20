@@ -26,17 +26,17 @@ function gameboard() {
         console.log(board);
     }
 
-    const checkWinCondition = () => {
+    const checkWinCondition = (marker) => {
         let won = false;
 
-        if ((game.getActivePlayer().marker === board[0][0] && board[0][0] === board[0][1] && board[0][1] === board[0][2]) ||
-            (game.getActivePlayer().marker === board[1][0] && board[1][0] === board[1][1] && board[1][1] === board[1][2]) ||
-            (game.getActivePlayer().marker === board[2][0] && board[2][0] === board[2][1] && board[2][1] === board[2][2]) ||
-            (game.getActivePlayer().marker === board[0][0] && board[0][0] === board[1][0] && board[1][0] === board[2][0]) ||
-            (game.getActivePlayer().marker === board[0][1] && board[0][1] === board[1][1] && board[1][1] === board[2][1]) ||
-            (game.getActivePlayer().marker === board[0][2] && board[0][2] === board[1][2] && board[1][2] === board[2][2]) ||
-            (game.getActivePlayer().marker === board[0][0] && board[0][0] === board[1][1] && board[1][1] === board[2][2]) ||
-            (game.getActivePlayer().marker === board[2][0] && board[2][0] === board[1][1] && board[1][1] === board[0][2])) {
+        if ((marker === board[0][0] && board[0][0] === board[0][1] && board[0][1] === board[0][2]) ||
+            (marker === board[1][0] && board[1][0] === board[1][1] && board[1][1] === board[1][2]) ||
+            (marker === board[2][0] && board[2][0] === board[2][1] && board[2][1] === board[2][2]) ||
+            (marker === board[0][0] && board[0][0] === board[1][0] && board[1][0] === board[2][0]) ||
+            (marker === board[0][1] && board[0][1] === board[1][1] && board[1][1] === board[2][1]) ||
+            (marker === board[0][2] && board[0][2] === board[1][2] && board[1][2] === board[2][2]) ||
+            (marker === board[0][0] && board[0][0] === board[1][1] && board[1][1] === board[2][2]) ||
+            (marker === board[2][0] && board[2][0] === board[1][1] && board[1][1] === board[0][2])) {
             won = true;
         }
 
@@ -78,39 +78,39 @@ function gameController() {
         let col;
 
         switch(cell) {
-            case "topLeft":
+            case "1":
                 row = 0;
                 col = 0;
                 break;
-            case "topMiddle":
+            case "2":
                 row = 0;
                 col = 1;
                 break;
-            case "topRight":
+            case "3":
                 row = 0;
                 col = 2;
                 break;
-            case "middleLeft":
+            case "4":
                 row = 1;
                 col = 0;
                 break;
-            case "center":
+            case "5":
                 row = 1;
                 col = 1;
                 break;
-            case "middleRight":
+            case "6":
                 row = 1;
                 col = 2;
                 break;
-            case "bottomLeft":
+            case "7":
                 row = 2;
                 col = 0;
                 break;
-            case "bottomMiddle":
+            case "8":
                 row = 2;
                 col = 1;
                 break;
-            case "bottomRight":
+            case "9":
                 row = 2;
                 col = 2;
                 break;
@@ -119,11 +119,11 @@ function gameController() {
         board.addMarker(row, col, getActivePlayer().marker);
 
         if (board.getValidMove() === true) {
-            const result = board.checkWinCondition();
+            const result = board.checkWinCondition(getActivePlayer().marker);
 
             if (result.won === true) {
                 board.printBoard();
-                console.log(`${game.getActivePlayer().name} has won!`);
+                console.log(`${getActivePlayer().name} has won!`);
             } else if ((result.won === false) && (board.getBoard().flat().includes(0) === false)) {
                 board.printBoard();
                 console.log("It's a tie!");
@@ -156,6 +156,7 @@ function displayController() {
             const cell = document.createElement("button");
             cell.classList.add("cell");
             cell.textContent = value;
+            cell.id = index + 1;
             gameboard.appendChild(cell);
         } 
 
@@ -166,5 +167,18 @@ function displayController() {
         game.playRound(cell);
     }
 
-    return { updateGameboard, playRound };
+    function clickToAddMarker() {
+        const cells = document.querySelectorAll(".cell");
+        cells.forEach((cell) => {
+            cell.addEventListener("click", (event) => {
+                const id = event.target.id;
+                playRound(id);
+            })
+        })
+    }
+
+    updateGameboard();
+    clickToAddMarker();
 }
+
+displayController();
