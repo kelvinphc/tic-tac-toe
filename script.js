@@ -184,3 +184,8 @@ function displayController() {
 }
 
 displayController();
+
+const restartButton = document.getElementById("restart");
+restartButton.addEventListener("click", () => {
+    location.reload();
+})

@@ -33,4 +33,9 @@ p {
 
 button {
     font-size: 36px;
+    
+}
+
+button:hover {
+    background-color: #c9c9c9;
 }
