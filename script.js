@@ -1,8 +1,10 @@
+const announcement = document.querySelector("p");
+
 function gameboard() {
     let board = [
-        [0, 0, 0],
-        [0, 0, 0],
-        [0, 0, 0],
+        ["", "", ""],
+        ["", "", ""],
+        ["", "", ""],
     ];
 
     const getBoard = () => board;
@@ -11,20 +13,15 @@ function gameboard() {
 
     function addMarker(row, col, player) {
 
-        if (board[row][col] === 0) {
+        if (board[row][col] === "") {
             board[row][col] = player;
             validMove = true;
         } else {
-            console.log("That cell is already marked. Please choose another cell.")
             validMove = false;
         }
     }
 
     const getValidMove = () => validMove;
-
-    const printBoard = () => {
-        console.log(board);
-    }
 
     const checkWinCondition = (marker) => {
         let won = false;
@@ -43,7 +40,7 @@ function gameboard() {
         return { won };
     }
 
-    return { getBoard, addMarker, getValidMove, printBoard, checkWinCondition };
+    return { getBoard, addMarker, getValidMove, checkWinCondition };
 }
 
 function gameController() {
@@ -69,8 +66,7 @@ function gameController() {
     const getActivePlayer = () => activePlayer;
 
     function printNewRound() {
-        board.printBoard();
-        console.log(`${getActivePlayer().name}'s turn.`);
+        announcement.textContent = `${getActivePlayer().name}'s turn.`;
     }
 
     const playRound = (cell) => {
@@ -118,15 +114,17 @@ function gameController() {
 
         board.addMarker(row, col, getActivePlayer().marker);
 
+        let gameOver = false;
+
         if (board.getValidMove() === true) {
             const result = board.checkWinCondition(getActivePlayer().marker);
 
             if (result.won === true) {
-                board.printBoard();
-                console.log(`${getActivePlayer().name} has won!`);
-            } else if ((result.won === false) && (board.getBoard().flat().includes(0) === false)) {
-                board.printBoard();
-                console.log("It's a tie!");
+                announcement.textContent = `${getActivePlayer().name} has won!`;
+                gameOver = true;
+            } else if ((result.won === false) && (board.getBoard().flat().includes("") === false)) {
+                announcement.textContent = "It's a tie!";
+                gameOver = true;
             } else {
                 switchPlayerTurn();
                 printNewRound();
@@ -134,6 +132,8 @@ function gameController() {
         } else {
             printNewRound();
         }
+
+        return { gameOver };
     }
 
     printNewRound();
@@ -164,7 +164,9 @@ function displayController() {
     }
 
     function playRound(cell) {
-        game.playRound(cell);
+        const gameOver = game.playRound(cell).gameOver;
+        updateGameboard();
+        if (!gameOver) { clickToAddMarker() };
     }
 
     function clickToAddMarker() {
